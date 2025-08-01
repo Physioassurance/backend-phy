@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 40px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #f4f4f4; }
+    h2 { margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <h1>Admin Dashboard</h1>
+
+  <h2>Physiotherapist Registrations</h2>
+  <table id="physios">
+    <thead>
+      <tr><th>Name</th><th>Email</th><th>Phone</th><th>Specialization</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <h2>Contact Messages</h2>
+  <table id="contacts">
+    <thead>
+      <tr><th>Name</th><th>Email</th><th>Message</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    async function loadData() {
+      const physios = await fetch('/api/physiotherapists').then(res => res.json());
+      const contacts = await fetch('/api/contact').then(res => res.json());
+
+      const physioBody = document.querySelector('#physios tbody');
+      physios.forEach(p => {
+        physioBody.innerHTML += `
+          <tr>
+            <td>${p.first_name} ${p.last_name}</td>
+            <td>${p.email}</td>
+            <td>${p.phone}</td>
+            <td>${p.specialization}</td>
+          </tr>`;
+      });
+
+      const contactBody = document.querySelector('#contacts tbody');
+      contacts.forEach(c => {
+        contactBody.innerHTML += `
+          <tr>
+            <td>${c.name}</td>
+            <td>${c.email}</td>
+            <td>${c.message}</td>
+          </tr>`;
+      });
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
